@@ -1,6 +1,8 @@
 # InterviewCoach AI
 
 > **Practice smarter. Interview better.**
+>
+> live demo : https://main.dtbg5crek6pby.amplifyapp.com/
 
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express-4.21.2-000000?logo=express&logoColor=white)](https://expressjs.com/)
