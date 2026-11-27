@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { interviewService } from '../services/interviewService';
 import {
-  History,
   Calendar,
   Mic,
   MessageSquare,
@@ -43,24 +42,24 @@ export const InterviewHistoryPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
+      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-[#FFF4DE]">
         <LoadingIndicator status="evaluating" message="Loading interview history records..." />
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8 bg-[#FFF4DE]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 mb-2">
-            <Badge variant="lime" size="sm" dot>History & Transcripts</Badge>
+            <Badge variant="amber" size="sm" dot>History & Transcripts</Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight font-display">
             Interview History
           </h1>
-          <p className="text-xs sm:text-sm text-[#A0A0A0] mt-1">
+          <p className="text-xs sm:text-sm text-stone-600 mt-1">
             Review past interview transcripts, multi-metric scores, feedback, and 7-day study curricula
           </p>
         </div>
@@ -73,7 +72,7 @@ export const InterviewHistoryPage = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center space-x-2 border-b border-[#333333] pb-4">
+      <div className="flex items-center space-x-2 border-b border-[#E8D7B5] pb-4">
         {[
           { id: 'all', label: 'All Interviews' },
           { id: 'text', label: 'Text Mode' },
@@ -84,8 +83,8 @@ export const InterviewHistoryPage = () => {
             onClick={() => setFilterMode(tab.id)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               filterMode === tab.id
-                ? 'bg-[#B8FF00] text-[#222222] shadow-sm'
-                : 'text-[#A0A0A0] hover:text-white hover:bg-[#2A2A2A]'
+                ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                : 'text-stone-600 hover:text-stone-900 hover:bg-[#FAF3E3]'
             }`}
           >
             {tab.label}
@@ -96,9 +95,9 @@ export const InterviewHistoryPage = () => {
       {/* History List */}
       {filteredInterviews.length === 0 ? (
         <Card className="text-center py-16">
-          <Clock className="w-10 h-10 text-[#5F5F5F] mx-auto mb-3" />
-          <h3 className="text-base font-bold text-white">No interview records found</h3>
-          <p className="text-xs text-[#A0A0A0] mt-1 max-w-sm mx-auto">
+          <Clock className="w-10 h-10 text-stone-400 mx-auto mb-3" />
+          <h3 className="text-base font-bold text-stone-900 font-display">No interview records found</h3>
+          <p className="text-xs text-stone-600 mt-1 max-w-sm mx-auto">
             You haven't completed any interviews in this category yet. Start one to build your history!
           </p>
           <div className="mt-6">
@@ -117,34 +116,34 @@ export const InterviewHistoryPage = () => {
                   ? `/interview/report/${item._id}`
                   : `/interview/room/${item._id}`
               }
-              className="block bg-[#222222] hover:bg-[#2A2A2A] border border-[#333333] hover:border-[#B8FF00]/50 rounded-2xl p-5 transition-all shadow-md group"
+              className="block bg-white hover:bg-[#FAF3E3]/40 border border-[#E8D7B5] hover:border-stone-400 rounded-2xl p-5 transition-all shadow-warm-xs group"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-base font-bold text-white group-hover:text-[#B8FF00] transition-colors">
+                    <h4 className="text-base font-bold text-stone-900 group-hover:text-amber-800 transition-colors font-display">
                       {item.role}
                     </h4>
-                    <Badge variant="charcoal" size="sm">
+                    <Badge variant="neutral" size="sm">
                       {item.experienceLevel}
                     </Badge>
-                    <Badge variant="charcoal" size="sm" className="capitalize">
+                    <Badge variant="neutral" size="sm" className="capitalize">
                       {item.personality}
                     </Badge>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#A0A0A0]">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-stone-500">
                     <span className="flex items-center gap-1.5">
                       {item.mode === 'voice' ? (
-                        <Mic className="w-3.5 h-3.5 text-[#B8FF00]" />
+                        <Mic className="w-3.5 h-3.5 text-amber-700" />
                       ) : (
-                        <MessageSquare className="w-3.5 h-3.5 text-[#B8FF00]" />
+                        <MessageSquare className="w-3.5 h-3.5 text-amber-700" />
                       )}
                       {item.mode === 'voice' ? 'Voice Mode' : 'Text Mode'}
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#A0A0A0]" />
+                      <Calendar className="w-3.5 h-3.5 text-stone-400" />
                       {new Date(item.completedAt || item.createdAt).toLocaleDateString()}
                     </span>
                     <span>•</span>
@@ -154,24 +153,24 @@ export const InterviewHistoryPage = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#333333]">
+                <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#E8D7B5]">
                   {item.status === 'completed' ? (
                     <div className="text-left sm:text-right">
-                      <span className="text-[10px] uppercase font-mono text-[#A0A0A0] block">
+                      <span className="text-[10px] uppercase font-mono text-stone-500 block">
                         Overall Score
                       </span>
-                      <span className="text-xl font-extrabold text-[#B8FF00] font-mono">
+                      <span className="text-xl font-extrabold text-stone-900 font-mono">
                         {item.overallScore}
-                        <span className="text-xs text-[#A0A0A0] font-normal">/100</span>
+                        <span className="text-xs text-stone-500 font-normal">/100</span>
                       </span>
                     </div>
                   ) : (
-                    <Badge variant="lime" size="sm">
+                    <Badge variant="neutral" size="sm">
                       In Progress
                     </Badge>
                   )}
 
-                  <div className="w-9 h-9 rounded-xl bg-[#181818] group-hover:bg-[#B8FF00] group-hover:text-[#222222] text-[#A0A0A0] flex items-center justify-center transition-all border border-[#333333]">
+                  <div className="w-9 h-9 rounded-xl bg-[#FAF3E3] group-hover:bg-stone-900 group-hover:text-[#FFF4DE] text-stone-500 flex items-center justify-center transition-all border border-[#E8D7B5]">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -183,4 +182,3 @@ export const InterviewHistoryPage = () => {
     </div>
   );
 };
-

@@ -46,7 +46,7 @@ export const AudioPlayer = ({ audioUrl, autoPlay = false, onEnded }) => {
   if (!audioUrl) return null;
 
   return (
-    <div className="flex items-center space-x-3 bg-[#181818] border border-[#333333] rounded-xl px-3.5 py-2">
+    <div className="flex items-center space-x-3 bg-[#FAF3E3] border border-[#E8D7B5] rounded-xl px-3.5 py-2 shadow-warm-xs">
       <audio
         ref={audioRef}
         src={audioUrl}
@@ -57,22 +57,22 @@ export const AudioPlayer = ({ audioUrl, autoPlay = false, onEnded }) => {
       />
       <button
         onClick={togglePlay}
-        className="w-8 h-8 rounded-lg bg-[#B8FF00] hover:bg-[#A8EB00] text-[#222222] flex items-center justify-center transition-all shrink-0 cursor-pointer shadow-sm active:scale-95"
+        className="w-8 h-8 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FFF4DE] flex items-center justify-center transition-all shrink-0 cursor-pointer shadow-warm-xs active:scale-95"
         title={isPlaying ? 'Pause Audio' : 'Play Question Audio'}
       >
-        {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
+        {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />}
       </button>
 
       {/* Progress track */}
-      <div className="w-28 sm:w-40 bg-[#333333] rounded-full h-1.5 overflow-hidden">
+      <div className="w-28 sm:w-40 bg-[#E8D7B5] rounded-full h-1.5 overflow-hidden">
         <div
-          className="bg-[#B8FF00] h-1.5 rounded-full transition-all"
+          className="bg-[#B45309] h-1.5 rounded-full transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <span className="text-[11px] font-semibold text-[#A0A0A0] flex items-center gap-1.5 font-mono">
-        <Volume2 className="w-3.5 h-3.5 text-[#B8FF00]" />
+      <span className="text-[11px] font-semibold text-[#57534E] flex items-center gap-1.5 font-mono">
+        <Volume2 className="w-3.5 h-3.5 text-[#B45309]" />
         Joanna Neural
       </span>
     </div>

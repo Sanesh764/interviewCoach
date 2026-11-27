@@ -10,53 +10,67 @@ export const Badge = ({
   ...props
 }) => {
   const variants = {
-    // Lime Accent
-    lime: 'bg-[#B8FF00]/15 text-[#B8FF00] border-[#B8FF00]/30',
-    'lime-solid': 'bg-[#B8FF00] text-[#222222] border-transparent font-bold',
+    // 1. Warm Neutral / Default
+    default: 'bg-[#FAF3E3] text-[#44403C] border-[#E8D7B5]',
+    neutral: 'bg-white text-[#44403C] border-[#E8D7B5] shadow-warm-xs',
+    dark: 'bg-[#1C1917] text-[#FFF4DE] border-[#1C1917]',
     
-    // Dark & Charcoal
-    default: 'bg-[#2A2A2A] text-[#D0D0D0] border-[#383838]',
-    dark: 'bg-[#222222] text-white border-[#444444]',
-    charcoal: 'bg-[#5F5F5F]/30 text-[#D0D0D0] border-[#5F5F5F]/50',
+    // 2. Warm Amber / Caramel
+    amber: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+    caramel: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+    warning: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+    
+    // 3. Success / Emerald
+    emerald: 'bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]',
+    success: 'bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]',
 
-    // Status
-    warning: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    danger: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-    rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    // 4. Danger / Rose
+    rose: 'bg-[#FFF1F2] text-[#9F1239] border-[#FECDD3]',
+    danger: 'bg-[#FFF1F2] text-[#9F1239] border-[#FECDD3]',
 
-    // Legacy mappings redirecting to the new design system
-    indigo: 'bg-[#B8FF00]/15 text-[#B8FF00] border-[#B8FF00]/30',
-    emerald: 'bg-[#B8FF00]/15 text-[#B8FF00] border-[#B8FF00]/30',
-    sky: 'bg-[#5F5F5F]/30 text-[#D0D0D0] border-[#5F5F5F]/50',
-    purple: 'bg-[#B8FF00]/15 text-[#B8FF00] border-[#B8FF00]/30',
+    // 5. Info / Sky
+    sky: 'bg-[#F0F9FF] text-[#075985] border-[#BAE6FD]',
+    info: 'bg-[#F0F9FF] text-[#075985] border-[#BAE6FD]',
+
+    // 6. Purple / Violet
+    purple: 'bg-[#FAF5FF] text-[#6B21A8] border-[#E9D5FF]',
+    indigo: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+
+    // Legacy aliases
+    lime: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+    'lime-solid': 'bg-[#1C1917] text-[#FFF4DE] border-transparent font-bold',
+    charcoal: 'bg-[#FAF3E3] text-[#44403C] border-[#E8D7B5]',
   };
 
   const dotColors = {
-    lime: 'bg-[#B8FF00]',
-    'lime-solid': 'bg-[#222222]',
-    default: 'bg-[#A0A0A0]',
-    dark: 'bg-white',
-    charcoal: 'bg-[#A0A0A0]',
-    warning: 'bg-amber-400',
-    amber: 'bg-amber-400',
-    danger: 'bg-rose-400',
-    rose: 'bg-rose-400',
-    indigo: 'bg-[#B8FF00]',
-    emerald: 'bg-[#B8FF00]',
-    sky: 'bg-[#A0A0A0]',
-    purple: 'bg-[#B8FF00]',
+    default: 'bg-[#78716C]',
+    neutral: 'bg-[#78716C]',
+    dark: 'bg-[#FFF4DE]',
+    amber: 'bg-[#D97706]',
+    caramel: 'bg-[#D97706]',
+    warning: 'bg-[#D97706]',
+    emerald: 'bg-[#16A34A]',
+    success: 'bg-[#16A34A]',
+    rose: 'bg-[#E11D48]',
+    danger: 'bg-[#E11D48]',
+    sky: 'bg-[#0284C7]',
+    info: 'bg-[#0284C7]',
+    purple: 'bg-[#9333EA]',
+    indigo: 'bg-[#D97706]',
+    lime: 'bg-[#D97706]',
+    'lime-solid': 'bg-[#FFF4DE]',
+    charcoal: 'bg-[#78716C]',
   };
 
   const sizes = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-xs',
-    lg: 'px-3 py-1.5 text-sm',
+    sm: 'px-2 py-0.5 text-[11px] font-medium tracking-tight',
+    md: 'px-2.5 py-1 text-xs font-semibold tracking-tight',
+    lg: 'px-3 py-1.5 text-sm font-semibold tracking-tight',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-semibold rounded-full border transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-full border transition-colors select-none ${
         variants[variant] || variants.default
       } ${sizes[size] || sizes.md} ${className}`}
       {...props}

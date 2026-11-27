@@ -168,24 +168,24 @@ export const InterviewSetupPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 bg-[#181818]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 bg-[#FFF4DE]">
       {/* Header */}
       <div className="text-center mb-10">
         <div className="inline-flex items-center gap-2 mb-3">
-          <Badge variant="lime" size="sm" dot>Setup Wizard</Badge>
+          <Badge variant="amber" size="sm" dot>Setup Wizard</Badge>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Configure Your Interview</h1>
-        <p className="text-xs sm:text-sm text-[#A0A0A0] mt-2 max-w-lg mx-auto leading-relaxed">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight font-display">Configure Your Interview</h1>
+        <p className="text-xs sm:text-sm text-stone-600 mt-2 max-w-lg mx-auto leading-relaxed">
           Select target role, candidate level, communication mode, and optional resume context for customized questioning.
         </p>
       </div>
 
       {error && (
-        <div className="mb-8 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 shadow-lg">
-          <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+        <div className="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-start gap-3 shadow-warm-xs">
+          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
           <div>
-            <h5 className="text-sm font-semibold text-rose-300">Notice</h5>
-            <p className="text-xs text-rose-300/90 mt-1 leading-relaxed">{error}</p>
+            <h5 className="text-sm font-semibold text-rose-800">Notice</h5>
+            <p className="text-xs text-rose-700 mt-1 leading-relaxed">{error}</p>
           </div>
         </div>
       )}
@@ -194,11 +194,11 @@ export const InterviewSetupPage = () => {
         {/* 1. Job Role */}
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-[#B8FF00]" />
-              1. Target Job Role <span className="text-rose-400">*</span>
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <Briefcase className="w-4 h-4 text-amber-700" />
+              1. Target Job Role <span className="text-rose-500">*</span>
             </label>
-            <span className="text-[11px] text-[#A0A0A0] font-mono">Required</span>
+            <span className="text-[11px] text-stone-500 font-mono">Required</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -209,8 +209,8 @@ export const InterviewSetupPage = () => {
                 onClick={() => handleRoleSelect(r)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   !isCustomRole && role === r
-                    ? 'bg-[#B8FF00] text-[#222222] shadow-md shadow-[#B8FF00]/15'
-                    : 'bg-[#181818] text-[#D0D0D0] hover:bg-[#2A2A2A] border border-[#383838] hover:border-[#5F5F5F]'
+                    ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                    : 'bg-[#FAF3E3]/60 text-stone-700 hover:bg-[#FAF3E3] border border-[#E8D7B5] hover:border-stone-400'
                 }`}
               >
                 {r}
@@ -221,8 +221,8 @@ export const InterviewSetupPage = () => {
               onClick={() => handleRoleSelect('custom')}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isCustomRole
-                  ? 'bg-[#B8FF00] text-[#222222] shadow-md shadow-[#B8FF00]/15'
-                  : 'bg-[#181818] text-[#D0D0D0] hover:bg-[#2A2A2A] border border-[#383838] hover:border-[#5F5F5F]'
+                  ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                  : 'bg-[#FAF3E3]/60 text-stone-700 hover:bg-[#FAF3E3] border border-[#E8D7B5] hover:border-stone-400'
               }`}
             >
               + Other Role
@@ -236,7 +236,7 @@ export const InterviewSetupPage = () => {
                 value={customRole}
                 onChange={(e) => setCustomRole(e.target.value)}
                 placeholder="Enter custom role, e.g. DevOps Engineer, Mobile Developer, Cloud Architect"
-                className="w-full px-4 py-2.5 bg-[#2A2A2A] border border-[#5F5F5F] rounded-xl text-white placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#B8FF00]/40 focus:border-[#B8FF00] text-xs sm:text-sm"
+                className="w-full px-4 py-2.5 bg-[#FAF3E3]/60 border border-[#E8D7B5] rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-stone-900/10 focus:border-stone-900 text-xs sm:text-sm shadow-inner-sm transition-all"
                 required
               />
             </div>
@@ -246,11 +246,11 @@ export const InterviewSetupPage = () => {
         {/* 2. Experience Level */}
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-[#B8FF00]" />
-              2. Experience Level <span className="text-rose-400">*</span>
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <GraduationCap className="w-4 h-4 text-amber-700" />
+              2. Experience Level <span className="text-rose-500">*</span>
             </label>
-            <span className="text-[11px] text-[#A0A0A0] font-mono">Required</span>
+            <span className="text-[11px] text-stone-500 font-mono">Required</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -261,8 +261,8 @@ export const InterviewSetupPage = () => {
                 onClick={() => setExperienceLevel(lvl)}
                 className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
                   experienceLevel === lvl
-                    ? 'bg-[#B8FF00] text-[#222222] shadow-md shadow-[#B8FF00]/15'
-                    : 'bg-[#181818] text-[#D0D0D0] hover:bg-[#2A2A2A] border border-[#383838] hover:border-[#5F5F5F]'
+                    ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                    : 'bg-[#FAF3E3]/60 text-stone-700 hover:bg-[#FAF3E3] border border-[#E8D7B5] hover:border-stone-400'
                 }`}
               >
                 {lvl}
@@ -275,8 +275,8 @@ export const InterviewSetupPage = () => {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Mode */}
           <Card className="space-y-4">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-[#B8FF00]" />
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <MessageSquare className="w-4 h-4 text-amber-700" />
               3. Interview Mode
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -285,17 +285,17 @@ export const InterviewSetupPage = () => {
                 onClick={() => setMode('text')}
                 className={`p-4 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                   mode === 'text'
-                    ? 'border-[#B8FF00] bg-[#B8FF00]/10 ring-1 ring-[#B8FF00]/40'
-                    : 'border-[#333333] bg-[#181818] hover:bg-[#2A2A2A]'
+                    ? 'border-stone-900 bg-[#FAF3E3] ring-1 ring-stone-900/10 shadow-warm-xs'
+                    : 'border-[#E8D7B5] bg-white hover:bg-[#FAF3E3]/50'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <MessageSquare className={`w-5 h-5 ${mode === 'text' ? 'text-[#B8FF00]' : 'text-[#A0A0A0]'}`} />
-                  {mode === 'text' && <CheckCircle2 className="w-4 h-4 text-[#B8FF00]" />}
+                  <MessageSquare className={`w-5 h-5 ${mode === 'text' ? 'text-stone-900' : 'text-stone-400'}`} />
+                  {mode === 'text' && <CheckCircle2 className="w-4 h-4 text-amber-700" />}
                 </div>
                 <div>
-                  <h6 className="text-xs font-bold text-white">Text Mode</h6>
-                  <p className="text-[11px] text-[#A0A0A0] mt-0.5">Type responses thoughtfully</p>
+                  <h6 className="text-xs font-bold text-stone-900 font-display">Text Mode</h6>
+                  <p className="text-[11px] text-stone-500 mt-0.5">Type responses thoughtfully</p>
                 </div>
               </button>
 
@@ -304,29 +304,29 @@ export const InterviewSetupPage = () => {
                 onClick={() => setMode('voice')}
                 className={`p-4 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                   mode === 'voice'
-                    ? 'border-[#B8FF00] bg-[#B8FF00]/10 ring-1 ring-[#B8FF00]/40'
-                    : 'border-[#333333] bg-[#181818] hover:bg-[#2A2A2A]'
+                    ? 'border-stone-900 bg-[#FAF3E3] ring-1 ring-stone-900/10 shadow-warm-xs'
+                    : 'border-[#E8D7B5] bg-white hover:bg-[#FAF3E3]/50'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Mic className={`w-5 h-5 ${mode === 'voice' ? 'text-[#B8FF00]' : 'text-[#A0A0A0]'}`} />
-                  {mode === 'voice' && <CheckCircle2 className="w-4 h-4 text-[#B8FF00]" />}
+                  <Mic className={`w-5 h-5 ${mode === 'voice' ? 'text-stone-900' : 'text-stone-400'}`} />
+                  {mode === 'voice' && <CheckCircle2 className="w-4 h-4 text-amber-700" />}
                 </div>
                 <div>
-                  <h6 className="text-xs font-bold text-white">Voice Mode</h6>
-                  <p className="text-[11px] text-[#A0A0A0] mt-0.5">Speak via Transcribe & Polly</p>
+                  <h6 className="text-xs font-bold text-stone-900 font-display">Voice Mode</h6>
+                  <p className="text-[11px] text-stone-500 mt-0.5">Speak via Transcribe & Polly</p>
                 </div>
               </button>
             </div>
-            <p className="text-[11px] text-[#A0A0A0]">
+            <p className="text-[11px] text-stone-500">
               Note: You can seamlessly toggle between Text and Voice during any question.
             </p>
           </Card>
 
           {/* Personality */}
           <Card className="space-y-4">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <Smile className="w-4 h-4 text-[#B8FF00]" />
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <Smile className="w-4 h-4 text-amber-700" />
               4. Interviewer Personality
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -344,18 +344,18 @@ export const InterviewSetupPage = () => {
                     onClick={() => setPersonality(p.id)}
                     className={`p-3 rounded-xl border text-center transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#B8FF00] bg-[#B8FF00]/10 ring-1 ring-[#B8FF00]/40'
-                        : 'border-[#333333] bg-[#181818] hover:bg-[#2A2A2A]'
+                        ? 'border-stone-900 bg-[#FAF3E3] ring-1 ring-stone-900/10 shadow-warm-xs'
+                        : 'border-[#E8D7B5] bg-white hover:bg-[#FAF3E3]/50'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 mx-auto mb-1.5 ${isSelected ? 'text-[#B8FF00]' : 'text-[#A0A0A0]'}`} />
-                    <h6 className="text-xs font-bold text-white">{p.name}</h6>
-                    <p className="text-[10px] text-[#A0A0A0] mt-0.5">{p.desc}</p>
+                    <Icon className={`w-4 h-4 mx-auto mb-1.5 ${isSelected ? 'text-amber-700' : 'text-stone-400'}`} />
+                    <h6 className="text-xs font-bold text-stone-900 font-display">{p.name}</h6>
+                    <p className="text-[10px] text-stone-500 mt-0.5">{p.desc}</p>
                   </button>
                 );
               })}
             </div>
-            <p className="text-[11px] text-[#A0A0A0]">
+            <p className="text-[11px] text-stone-500">
               Customizes conversational style and follow-up tenacity without altering scoring rubrics.
             </p>
           </Card>
@@ -364,15 +364,15 @@ export const InterviewSetupPage = () => {
         {/* 5. Resume Upload (Optional) */}
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#B8FF00]" />
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <Upload className="w-4 h-4 text-amber-700" />
               5. Upload Resume (Optional)
             </label>
-            <span className="text-[11px] text-[#A0A0A0] font-mono">PDF or DOCX (Max 5MB)</span>
+            <span className="text-[11px] text-stone-500 font-mono">PDF or DOCX (Max 5MB)</span>
           </div>
 
           {!resumeData && !isUploadingResume && (
-            <div className="border-2 border-dashed border-[#444444] hover:border-[#B8FF00] rounded-2xl p-6 text-center transition-colors bg-[#181818]">
+            <div className="border-2 border-dashed border-[#E8D7B5] hover:border-stone-900 rounded-2xl p-6 text-center transition-colors bg-[#FAF3E3]/40 cursor-pointer">
               <input
                 type="file"
                 id="resume-upload"
@@ -380,12 +380,12 @@ export const InterviewSetupPage = () => {
                 onChange={handleResumeChange}
                 className="hidden"
               />
-              <label htmlFor="resume-upload" className="cursor-pointer">
-                <FileText className="w-8 h-8 text-[#B8FF00] mx-auto mb-2" />
-                <p className="text-xs font-bold text-white">
+              <label htmlFor="resume-upload" className="cursor-pointer block">
+                <FileText className="w-8 h-8 text-amber-700 mx-auto mb-2" />
+                <p className="text-xs font-bold text-stone-900">
                   Click to upload resume or drag and drop
                 </p>
-                <p className="text-[11px] text-[#A0A0A0] mt-1">
+                <p className="text-[11px] text-stone-500 mt-1">
                   Enables tailored questions regarding your actual work history, projects, and tech stack
                 </p>
               </label>
@@ -393,25 +393,25 @@ export const InterviewSetupPage = () => {
           )}
 
           {isUploadingResume && (
-            <div className="p-6 rounded-2xl bg-[#181818] border border-[#333333] text-center flex flex-col items-center justify-center gap-2">
-              <Loader2 className="w-6 h-6 text-[#B8FF00] animate-spin" />
-              <p className="text-xs font-bold text-white">Extracting resume skills & projects...</p>
+            <div className="p-6 rounded-2xl bg-[#FAF3E3] border border-[#E8D7B5] text-center flex flex-col items-center justify-center gap-2">
+              <Loader2 className="w-6 h-6 text-amber-700 animate-spin" />
+              <p className="text-xs font-bold text-stone-900">Extracting resume skills & projects...</p>
             </div>
           )}
 
           {resumeData && (
-            <div className="p-4 rounded-xl bg-[#181818] border border-[#B8FF00]/40">
+            <div className="p-4 rounded-xl bg-[#FAF3E3] border border-amber-300 shadow-warm-xs">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#B8FF00]" />
-                  <span className="text-xs font-bold text-white">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                  <span className="text-xs font-bold text-stone-900">
                     {resumeFile?.name || 'Resume Parsed Successfully'}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={removeResume}
-                  className="text-[#A0A0A0] hover:text-rose-400 transition-colors cursor-pointer"
+                  className="text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
                   title="Remove resume"
                 >
                   <X className="w-4 h-4" />
@@ -420,18 +420,18 @@ export const InterviewSetupPage = () => {
 
               {resumeData.skills?.length > 0 && (
                 <div className="mt-2">
-                  <span className="text-[11px] font-bold text-[#A0A0A0]">Extracted Skills: </span>
+                  <span className="text-[11px] font-bold text-stone-600">Extracted Skills: </span>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
                     {resumeData.skills.slice(0, 10).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-[#2A2A2A] text-white border border-[#444444] font-medium"
+                        className="text-[10px] px-2 py-0.5 rounded-md bg-white text-stone-800 border border-[#E8D7B5] font-medium shadow-warm-xs"
                       >
                         {skill}
                       </span>
                     ))}
                     {resumeData.skills.length > 10 && (
-                      <span className="text-[10px] text-[#A0A0A0] self-center">
+                      <span className="text-[10px] text-stone-500 self-center">
                         +{resumeData.skills.length - 10} more
                       </span>
                     )}
@@ -442,7 +442,7 @@ export const InterviewSetupPage = () => {
           )}
 
           {resumeError && (
-            <p className="text-xs text-rose-400 flex items-center gap-1.5">
+            <p className="text-xs text-rose-600 flex items-center gap-1.5 font-medium">
               <AlertCircle className="w-3.5 h-3.5" />
               {resumeError}
             </p>
@@ -452,29 +452,29 @@ export const InterviewSetupPage = () => {
         {/* 6. Job Description (Optional) */}
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#B8FF00]" />
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <FileText className="w-4 h-4 text-amber-700" />
               6. Paste Job Description (Optional)
             </label>
-            <span className="text-[11px] text-[#A0A0A0]">Tailors questions to JD requirements</span>
+            <span className="text-[11px] text-stone-500">Tailors questions to JD requirements</span>
           </div>
           <textarea
             rows={4}
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste target job description, responsibilities, or desired qualifications here..."
-            className="w-full p-3.5 bg-[#2A2A2A] border border-[#5F5F5F] rounded-xl text-white placeholder-[#707070] focus:outline-none focus:ring-2 focus:ring-[#B8FF00]/40 focus:border-[#B8FF00] text-xs leading-relaxed"
+            className="w-full p-3.5 bg-[#FAF3E3]/60 border border-[#E8D7B5] rounded-xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-stone-900/10 focus:border-stone-900 text-xs leading-relaxed shadow-inner-sm transition-all"
           />
         </Card>
 
         {/* 7. Interview Format: Question Count vs Timed */}
         <Card className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#B8FF00]" />
+            <label className="text-sm font-bold text-stone-900 flex items-center gap-2 font-display">
+              <Sparkles className="w-4 h-4 text-amber-700" />
               7. Interview Format
             </label>
-            <span className="text-[11px] text-[#A0A0A0]">Select session pacing rule</span>
+            <span className="text-[11px] text-stone-500">Select session pacing rule</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -483,17 +483,17 @@ export const InterviewSetupPage = () => {
               onClick={() => setInterviewType('question_count')}
               className={`p-4 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                 interviewType === 'question_count'
-                  ? 'border-[#B8FF00] bg-[#B8FF00]/10 ring-1 ring-[#B8FF00]/40'
-                  : 'border-[#333333] bg-[#181818] hover:bg-[#2A2A2A]'
+                  ? 'border-stone-900 bg-[#FAF3E3] ring-1 ring-stone-900/10 shadow-warm-xs'
+                  : 'border-[#E8D7B5] bg-white hover:bg-[#FAF3E3]/50'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <HelpCircle className={`w-5 h-5 ${interviewType === 'question_count' ? 'text-[#B8FF00]' : 'text-[#A0A0A0]'}`} />
-                {interviewType === 'question_count' && <CheckCircle2 className="w-4 h-4 text-[#B8FF00]" />}
+                <HelpCircle className={`w-5 h-5 ${interviewType === 'question_count' ? 'text-stone-900' : 'text-stone-400'}`} />
+                {interviewType === 'question_count' && <CheckCircle2 className="w-4 h-4 text-amber-700" />}
               </div>
               <div>
-                <h6 className="text-xs font-bold text-white">Question Count Mode</h6>
-                <p className="text-[11px] text-[#A0A0A0] mt-0.5">Fixed question limit (5, 7, 10)</p>
+                <h6 className="text-xs font-bold text-stone-900 font-display">Question Count Mode</h6>
+                <p className="text-[11px] text-stone-500 mt-0.5">Fixed question limit (5, 7, 10)</p>
               </div>
             </button>
 
@@ -502,26 +502,26 @@ export const InterviewSetupPage = () => {
               onClick={() => setInterviewType('timed')}
               className={`p-4 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                 interviewType === 'timed'
-                  ? 'border-[#B8FF00] bg-[#B8FF00]/10 ring-1 ring-[#B8FF00]/40'
-                  : 'border-[#333333] bg-[#181818] hover:bg-[#2A2A2A]'
+                  ? 'border-stone-900 bg-[#FAF3E3] ring-1 ring-stone-900/10 shadow-warm-xs'
+                  : 'border-[#E8D7B5] bg-white hover:bg-[#FAF3E3]/50'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <Clock className={`w-5 h-5 ${interviewType === 'timed' ? 'text-[#B8FF00]' : 'text-[#A0A0A0]'}`} />
-                {interviewType === 'timed' && <CheckCircle2 className="w-4 h-4 text-[#B8FF00]" />}
+                <Clock className={`w-5 h-5 ${interviewType === 'timed' ? 'text-stone-900' : 'text-stone-400'}`} />
+                {interviewType === 'timed' && <CheckCircle2 className="w-4 h-4 text-amber-700" />}
               </div>
               <div>
-                <h6 className="text-xs font-bold text-white">Timed Interview Mode</h6>
-                <p className="text-[11px] text-[#A0A0A0] mt-0.5">Unlimited questions within duration</p>
+                <h6 className="text-xs font-bold text-stone-900 font-display">Timed Interview Mode</h6>
+                <p className="text-[11px] text-stone-500 mt-0.5">Unlimited questions within duration</p>
               </div>
             </button>
           </div>
 
           {/* Conditional sub-configuration */}
           {interviewType === 'question_count' ? (
-            <div className="pt-2 border-t border-[#333333] space-y-2.5">
-              <label className="text-xs font-bold text-[#D0D0D0] flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5 text-[#B8FF00]" />
+            <div className="pt-2 border-t border-[#E8D7B5] space-y-2.5">
+              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+                <HelpCircle className="w-3.5 h-3.5 text-amber-700" />
                 Number of Questions:
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -532,22 +532,22 @@ export const InterviewSetupPage = () => {
                     onClick={() => setTotalQuestionsTarget(count)}
                     className={`py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       totalQuestionsTarget === count
-                        ? 'bg-[#B8FF00] text-[#222222] shadow-md shadow-[#B8FF00]/15'
-                        : 'bg-[#181818] text-[#D0D0D0] hover:bg-[#2A2A2A] border border-[#383838]'
+                        ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                        : 'bg-[#FAF3E3]/60 text-stone-700 hover:bg-[#FAF3E3] border border-[#E8D7B5]'
                     }`}
                   >
                     {count} Questions
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-[#A0A0A0]">
+              <p className="text-[11px] text-stone-500">
                 Interview concludes strictly after Question {totalQuestionsTarget} is answered.
               </p>
             </div>
           ) : (
-            <div className="pt-2 border-t border-[#333333] space-y-2.5">
-              <label className="text-xs font-bold text-[#D0D0D0] flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#B8FF00]" />
+            <div className="pt-2 border-t border-[#E8D7B5] space-y-2.5">
+              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-amber-700" />
                 Interview Duration:
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -558,15 +558,15 @@ export const InterviewSetupPage = () => {
                     onClick={() => setDurationMinutes(mins)}
                     className={`py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       durationMinutes === mins
-                        ? 'bg-[#B8FF00] text-[#222222] shadow-md shadow-[#B8FF00]/15'
-                        : 'bg-[#181818] text-[#D0D0D0] hover:bg-[#2A2A2A] border border-[#383838]'
+                        ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                        : 'bg-[#FAF3E3]/60 text-stone-700 hover:bg-[#FAF3E3] border border-[#E8D7B5]'
                     }`}
                   >
                     {mins} Minutes
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-[#A0A0A0]">
+              <p className="text-[11px] text-stone-500">
                 NO question limit. The AI will continue presenting questions dynamically until the {durationMinutes}-minute countdown finishes.
               </p>
             </div>

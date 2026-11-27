@@ -39,6 +39,18 @@ export const errorHandler = (err, req, res, next) => {
     message = 'An account with this email already exists.';
   }
 
+  // Handle MongoDB connection / server selection errors
+  if (
+    err.name === 'MongoServerSelectionError' ||
+    err.name === 'MongoNetworkError' ||
+    err.name === 'MongooseServerSelectionError' ||
+    err.message?.includes('buffering timed out')
+  ) {
+    statusCode = 503;
+    message =
+      'Database connection failed or timed out. Please check your internet connection, MONGODB_URI, and MongoDB Atlas IP access list (whitelist 0.0.0.0/0).';
+  }
+
   // Handle Mongoose validation errors
   if (err.name === 'ValidationError') {
     statusCode = 400;

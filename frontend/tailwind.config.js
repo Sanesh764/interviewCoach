@@ -4,74 +4,97 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],
       },
       colors: {
-        // Global Design System Tokens
-        lime: {
-          DEFAULT: '#B8FF00',
-          hover: '#A8EB00',
-          dark: '#95D600',
-          light: '#C8FF33',
+        // Primary Parchment/Cream Palette built around #FFF4DE
+        parchment: {
+          DEFAULT: '#FFF4DE', // Primary Reference Color
+          50: '#FDFBF7',
+          100: '#FAF3E3',
+          200: '#FFF4DE', // Base Canvas
+          300: '#F7EACD',
+          400: '#EED9AD',
+          500: '#DEC285',
+          600: '#C7A562',
+          700: '#A18244',
+          800: '#7A6233',
+          900: '#4F3F21',
+          950: '#2D2311',
         },
-        dark: {
-          DEFAULT: '#222222',
-          surface: '#181818',
-          card: '#222222',
-          cardAlt: '#2A2A2A',
-          border: '#333333',
-          borderLight: '#444444',
-        },
-        charcoal: {
-          DEFAULT: '#5F5F5F',
-          light: '#707070',
-          dark: '#3D3D3D',
-        },
-        muted: {
-          DEFAULT: '#A0A0A0',
-          dark: '#737373',
-          light: '#D0D0D0',
-        },
-        light: {
-          DEFAULT: '#F2F2F2',
-          surface: '#F8F8F8',
-        },
-        // Alias brand to lime so any leftover brand classes adopt the lime palette
-        brand: {
-          50: '#F9FFE6',
-          100: '#F2FFCC',
-          200: '#E5FF99',
-          300: '#D6FF66',
-          400: '#C7FF33',
-          500: '#B8FF00', // Lime Green
-          600: '#A8EB00', // Hover
-          700: '#8FCC00',
-          800: '#75AD00',
-          900: '#5C8F00',
-          950: '#222222',
-        },
-        // Semantic surface hierarchy
+        // Semantic Warm Surface System
         surface: {
-          950: '#181818', // Deepest background
-          900: '#222222', // Primary dark surface (cards, navbar, panels)
-          850: '#2A2A2A', // Secondary dark surface (inputs, subpanels)
-          800: '#333333', // Borders and dividers
-          750: '#3D3D3D', // Muted borders
-          700: '#5F5F5F', // Charcoal accent
+          canvas: '#FFF4DE',       // Base background
+          card: '#FFFFFF',         // Pure clean white card on warm canvas
+          warm: '#FAF3E3',         // Tinted warm panel / secondary card
+          sunken: '#F5E8CB',       // Recessed wells, input background, pill background
+          muted: '#EEDCBA',        // Highlight borders / muted dividers
+          border: '#E8D7B5',       // Primary subtle hairline border
+          borderLight: '#F2E6CE',  // Ultra-light inner border
+          borderDark: '#D4C097',   // Prominent border on hover
+          hover: '#FBF5E8',        // Soft interactive hover
+        },
+        // Sophisticated Dark Text & Dark Accents
+        stone: {
+          DEFAULT: '#1C1917',
+          950: '#0C0A09', // Deepest black-stone
+          900: '#1C1917', // Primary heading & text color (high contrast)
+          800: '#292524', // Secondary dark headers
+          700: '#44403C', // Body text (maximum readability)
+          600: '#57534E', // Secondary text
+          500: '#78716C', // Muted metadata & labels
+          400: '#A8A29E', // Subtle placeholders
+          300: '#D6D3D1', // Inactive icons
+          200: '#E7E5E4',
+          100: '#F5F5F4',
+          50: '#FAFAF9',
+        },
+        // Warm Caramel / Amber Brand Accents
+        caramel: {
+          DEFAULT: '#B45309',
+          light: '#F59E0B',
+          dark: '#92400E',
+          soft: '#FEF3C7',
+          border: '#FDE68A',
+        },
+        // Primary Brand Accent (Sophisticated Obsidian / Warm Espresso)
+        brand: {
+          DEFAULT: '#1C1917',
+          hover: '#292524',
+          light: '#FAF3E3',
+          accent: '#B45309',
+        },
+        // Semantic Status Colors (Soft, accessible warm tints)
+        status: {
+          success: '#15803D',
+          'success-bg': '#F0FDF4',
+          'success-border': '#BBF7D0',
+          warning: '#B45309',
+          'warning-bg': '#FFFBEB',
+          'warning-border': '#FDE68A',
+          danger: '#BE123C',
+          'danger-bg': '#FFF1F2',
+          'danger-border': '#FECDD3',
+          info: '#0369A1',
+          'info-bg': '#F0F9FF',
+          'info-border': '#BAE6FD',
         },
       },
       boxShadow: {
-        'lime-sm': '0 2px 8px rgba(184, 255, 0, 0.15)',
-        'lime-md': '0 4px 16px rgba(184, 255, 0, 0.20)',
-        'lime-lg': '0 8px 24px rgba(184, 255, 0, 0.25)',
+        'warm-xs': '0 1px 2px rgba(44, 38, 28, 0.04)',
+        'warm-sm': '0 2px 6px -1px rgba(44, 38, 28, 0.05), 0 1px 3px rgba(44, 38, 28, 0.03)',
+        'warm-md': '0 8px 20px -3px rgba(44, 38, 28, 0.06), 0 2px 6px -1px rgba(44, 38, 28, 0.03)',
+        'warm-lg': '0 16px 36px -4px rgba(44, 38, 28, 0.08), 0 4px 12px -2px rgba(44, 38, 28, 0.04)',
+        'warm-xl': '0 24px 48px -6px rgba(44, 38, 28, 0.10), 0 8px 18px -4px rgba(44, 38, 28, 0.05)',
       },
-      animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      borderRadius: {
+        '3xl': '1.25rem',
+        '2xl': '1rem',
+        'xl': '0.75rem',
       },
     },
   },

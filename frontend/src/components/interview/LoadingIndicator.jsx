@@ -41,17 +41,17 @@ export const LoadingIndicator = ({ status = 'analyzing', message }) => {
   const Icon = info.icon;
 
   return (
-    <div className="bg-[#222222] border border-[#333333] rounded-3xl p-8 backdrop-blur-xl text-center max-w-md mx-auto my-8 shadow-2xl">
+    <div className="bg-white border border-[#E8D7B5] rounded-3xl p-8 text-center max-w-md mx-auto my-8 shadow-warm-md">
       <div className="relative inline-flex items-center justify-center mb-4">
-        <div className="w-16 h-16 rounded-2xl bg-[#181818] border border-[#333333] flex items-center justify-center shadow-inner">
-          <Icon className="w-8 h-8 text-[#B8FF00] animate-pulse" />
+        <div className="w-16 h-16 rounded-2xl bg-[#FAF3E3] border border-[#E8D7B5] flex items-center justify-center shadow-warm-xs">
+          <Icon className="w-8 h-8 text-[#B45309] animate-pulse" />
         </div>
-        <div className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-[#2A2A2A] border border-[#444444] shadow-md">
-          <Loader2 className="w-4 h-4 text-[#B8FF00] animate-spin" />
+        <div className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-white border border-[#E8D7B5] shadow-warm-xs">
+          <Loader2 className="w-4 h-4 text-[#1C1917] animate-spin" />
         </div>
       </div>
-      <h3 className="text-base font-bold text-white mb-1.5 tracking-tight">{info.title}</h3>
-      <p className="text-xs text-[#A0A0A0] leading-relaxed max-w-xs mx-auto">{info.desc}</p>
+      <h3 className="text-base font-bold text-[#1C1917] mb-1.5 tracking-tight">{info.title}</h3>
+      <p className="text-xs text-[#78716C] leading-relaxed max-w-xs mx-auto">{info.desc}</p>
     </div>
   );
 };

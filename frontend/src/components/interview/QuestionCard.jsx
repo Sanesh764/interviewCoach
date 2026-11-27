@@ -24,21 +24,21 @@ export const QuestionCard = ({
   };
 
   return (
-    <div className="bg-[#222222] border border-[#333333] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+    <div className="bg-white border border-[#E8D7B5] rounded-3xl p-6 sm:p-8 shadow-warm-md relative overflow-hidden transition-all">
       {/* Top Meta Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#333333]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E8D7B5]">
         <div className="flex items-center space-x-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#B8FF00] flex items-center justify-center text-[#222222] shadow-md shadow-[#B8FF00]/15">
-            <Bot className="w-5 h-5 stroke-[2.5]" />
+          <div className="w-10 h-10 rounded-xl bg-[#1C1917] flex items-center justify-center text-[#FFF4DE] shadow-warm-xs">
+            <Bot className="w-5 h-5 text-[#FDE68A]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white tracking-tight">AI Interviewer</span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#2A2A2A] text-[#D0D0D0] border border-[#444444]">
+              <span className="text-sm font-bold text-[#1C1917] tracking-tight">AI Interviewer</span>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#FAF3E3] text-[#57534E] border border-[#E8D7B5]">
                 {getPersonalityLabel(personality)}
               </span>
             </div>
-            <p className="text-xs text-[#A0A0A0] font-mono mt-0.5">
+            <p className="text-xs text-[#78716C] font-mono mt-0.5">
               {totalQuestions ? `Question ${questionNumber} of ${totalQuestions}` : `Question ${questionNumber} (Timed Mode)`}
             </p>
           </div>
@@ -46,11 +46,11 @@ export const QuestionCard = ({
 
         <div className="flex items-center gap-2">
           {isFollowUp && (
-            <Badge variant="lime" size="sm" icon={Sparkles}>
+            <Badge variant="amber" size="sm" icon={Sparkles}>
               Follow-Up Probe
             </Badge>
           )}
-          <Badge variant="charcoal" size="sm">
+          <Badge variant="default" size="sm">
             {category || 'Technical'}
           </Badge>
         </div>
@@ -58,14 +58,14 @@ export const QuestionCard = ({
 
       {/* Question Text */}
       <div className="my-5">
-        <blockquote className="text-lg sm:text-2xl font-bold text-white leading-relaxed tracking-tight">
+        <blockquote className="text-lg sm:text-2xl font-bold text-[#1C1917] leading-relaxed tracking-tight">
           "{question}"
         </blockquote>
       </div>
 
       {/* Audio Playback if available */}
       {aiSpeechAudioUrl && (
-        <div className="mt-6 pt-4 border-t border-[#333333] flex items-center justify-between">
+        <div className="mt-6 pt-4 border-t border-[#E8D7B5] flex items-center justify-between">
           <AudioPlayer audioUrl={aiSpeechAudioUrl} autoPlay={true} />
         </div>
       )}

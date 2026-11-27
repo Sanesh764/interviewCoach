@@ -7,7 +7,6 @@ import {
   Send,
   AlertCircle,
   Flag,
-  Sparkles,
   Clock,
   HelpCircle
 } from 'lucide-react';
@@ -217,23 +216,23 @@ export const InterviewRoomPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
+      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center bg-[#FFF4DE]">
         <LoadingIndicator status="evaluating" message="Preparing interview environment..." />
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 bg-[#FFF4DE]">
       {/* Top Session Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#222222] border border-[#333333] rounded-2xl p-4 backdrop-blur-xl shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E8D7B5] rounded-2xl p-4 shadow-warm-xs">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-xl bg-[#B8FF00]/10 text-[#B8FF00] border border-[#B8FF00]/30 flex items-center justify-center font-bold text-xs font-mono">
+          <div className="w-8 h-8 rounded-xl bg-stone-900 text-[#FFF4DE] flex items-center justify-center font-bold text-xs font-mono shadow-warm-xs">
             {interview?.currentQuestionIndex || 1}
           </div>
           <div>
-            <span className="text-[11px] text-[#A0A0A0] block font-medium">Session in Progress</span>
-            <span className="text-sm font-bold text-white">{interview?.role}</span>
+            <span className="text-[11px] text-stone-500 block font-medium">Session in Progress</span>
+            <span className="text-sm font-bold text-stone-900 font-display">{interview?.role}</span>
           </div>
         </div>
 
@@ -242,26 +241,26 @@ export const InterviewRoomPage = () => {
           <div
             className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-xl border font-mono font-bold text-xs sm:text-sm transition-all ${
               timeLeft !== null && timeLeft <= 60
-                ? 'bg-rose-500/20 border-rose-500 text-rose-300 animate-pulse shadow-md shadow-rose-500/20'
-                : 'bg-[#181818] border-[#333333] text-white'
+                ? 'bg-rose-50 border-rose-300 text-rose-700 animate-pulse'
+                : 'bg-[#FAF3E3] border-[#E8D7B5] text-stone-900'
             }`}
             title={`${interview?.durationMinutes || 20}-minute timed session`}
           >
-            <Clock className={`w-4 h-4 ${timeLeft !== null && timeLeft <= 60 ? 'text-rose-400' : 'text-[#B8FF00]'}`} />
-            <span className="text-[11px] text-[#A0A0A0] font-sans font-medium uppercase tracking-wider hidden sm:inline">
+            <Clock className={`w-4 h-4 ${timeLeft !== null && timeLeft <= 60 ? 'text-rose-600' : 'text-amber-700'}`} />
+            <span className="text-[11px] text-stone-500 font-sans font-medium uppercase tracking-wider hidden sm:inline">
               Time Remaining:
             </span>
             <span>{formatTimer(timeLeft)}</span>
             {timeLeft !== null && timeLeft <= 60 && (
-              <span className="text-[10px] text-rose-400 font-sans font-semibold tracking-wide hidden sm:inline uppercase">
+              <span className="text-[10px] text-rose-600 font-sans font-semibold tracking-wide hidden sm:inline uppercase">
                 Ending Soon
               </span>
             )}
           </div>
         ) : (
-          <div className="flex items-center space-x-2 px-3.5 py-1.5 rounded-xl border border-[#333333] bg-[#181818] font-mono text-xs sm:text-sm text-white">
-            <HelpCircle className="w-4 h-4 text-[#B8FF00]" />
-            <span className="text-[11px] text-[#A0A0A0] font-sans font-medium uppercase tracking-wider hidden sm:inline">
+          <div className="flex items-center space-x-2 px-3.5 py-1.5 rounded-xl border border-[#E8D7B5] bg-[#FAF3E3] font-mono text-xs sm:text-sm text-stone-900">
+            <HelpCircle className="w-4 h-4 text-amber-700" />
+            <span className="text-[11px] text-stone-500 font-sans font-medium uppercase tracking-wider hidden sm:inline">
               Target:
             </span>
             <span>{interview?.totalQuestionsTarget || 5} Questions</span>
@@ -271,15 +270,15 @@ export const InterviewRoomPage = () => {
         {/* Right Controls: Mode Switcher & Conclude */}
         <div className="flex items-center space-x-3">
           {/* Mode Switcher Toggle */}
-          <div className="flex items-center space-x-1.5 bg-[#181818] p-1 rounded-xl border border-[#333333]">
+          <div className="flex items-center space-x-1.5 bg-[#FAF3E3] p-1 rounded-xl border border-[#E8D7B5]">
             <button
               type="button"
               onClick={() => handleModeSwitch('text')}
               disabled={isExpired || !!processingStatus}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 mode === 'text'
-                  ? 'bg-[#B8FF00] text-[#222222] shadow-sm'
-                  : 'text-[#A0A0A0] hover:text-white'
+                  ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                  : 'text-stone-600 hover:text-stone-900'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -291,8 +290,8 @@ export const InterviewRoomPage = () => {
               disabled={isExpired || !!processingStatus}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 mode === 'voice'
-                  ? 'bg-[#B8FF00] text-[#222222] shadow-sm'
-                  : 'text-[#A0A0A0] hover:text-white'
+                  ? 'bg-stone-900 text-[#FFF4DE] shadow-warm-xs'
+                  : 'text-stone-600 hover:text-stone-900'
               }`}
             >
               <Mic className="w-3.5 h-3.5" />
@@ -305,7 +304,7 @@ export const InterviewRoomPage = () => {
             type="button"
             onClick={handleFinishEarly}
             disabled={!!processingStatus || isExpired}
-            className="text-xs text-[#A0A0A0] hover:text-rose-400 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+            className="text-xs text-stone-500 hover:text-rose-600 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#FAF3E3] transition-colors cursor-pointer"
           >
             <Flag className="w-3.5 h-3.5" />
             Conclude
@@ -315,11 +314,11 @@ export const InterviewRoomPage = () => {
 
       {/* Error Message if any */}
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 shadow-lg">
-          <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-start gap-3 shadow-warm-xs">
+          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
           <div>
-            <h5 className="text-sm font-semibold text-rose-300">Notice</h5>
-            <p className="text-xs text-rose-300/90 mt-0.5 leading-relaxed">{error}</p>
+            <h5 className="text-sm font-semibold text-rose-800">Notice</h5>
+            <p className="text-xs text-rose-700 mt-0.5 leading-relaxed">{error}</p>
           </div>
         </div>
       )}
@@ -339,12 +338,12 @@ export const InterviewRoomPage = () => {
 
       {/* Display last voice transcript if available */}
       {lastVoiceTranscript && (
-        <div className="p-4 rounded-2xl bg-[#222222] border border-[#333333]">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#B8FF00] mb-1">
-            <Mic className="w-3.5 h-3.5" />
+        <div className="p-4 rounded-2xl bg-white border border-[#E8D7B5] shadow-warm-xs">
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 mb-1">
+            <Mic className="w-3.5 h-3.5 text-amber-700" />
             Transcribed Voice Answer:
           </div>
-          <p className="text-xs text-[#D0D0D0] italic font-mono leading-relaxed">
+          <p className="text-xs text-stone-700 italic font-mono leading-relaxed">
             "{lastVoiceTranscript}"
           </p>
         </div>
@@ -359,11 +358,11 @@ export const InterviewRoomPage = () => {
           {mode === 'text' ? (
             <Card className="space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <MessageSquare className="w-3.5 h-3.5 text-[#B8FF00]" />
+                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <MessageSquare className="w-3.5 h-3.5 text-amber-700" />
                   Your Answer
                 </label>
-                <span className="text-[11px] text-[#A0A0A0]">
+                <span className="text-[11px] text-stone-500">
                   Be specific, mention trade-offs, and reference real examples
                 </span>
               </div>
@@ -373,11 +372,11 @@ export const InterviewRoomPage = () => {
                 value={textAnswer}
                 onChange={(e) => setTextAnswer(e.target.value)}
                 placeholder="Type your detailed answer here... (e.g., how you solved the problem, technical reasons, architectural trade-offs, metrics, or lessons learned)"
-                className="w-full p-4 bg-[#181818] border border-[#5F5F5F]/40 rounded-2xl text-white placeholder-[#A0A0A0]/60 focus:outline-none focus:ring-2 focus:ring-[#B8FF00]/40 focus:border-[#B8FF00] text-xs sm:text-sm leading-relaxed"
+                className="w-full p-4 bg-[#FAF3E3]/60 border border-[#E8D7B5] rounded-2xl text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-stone-900/10 focus:border-stone-900 text-xs sm:text-sm leading-relaxed shadow-inner-sm transition-all"
               />
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-xs text-[#A0A0A0] font-mono">
+                <span className="text-xs text-stone-500 font-mono">
                   {textAnswer.trim().split(/\s+/).filter(Boolean).length} words
                 </span>
                 <Button
@@ -402,4 +401,3 @@ export const InterviewRoomPage = () => {
     </div>
   );
 };
-

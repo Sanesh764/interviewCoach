@@ -3,9 +3,9 @@ import React from 'react';
 export const ProgressChart = ({ data = [] }) => {
   if (!data || data.length === 0) {
     return (
-      <div className="h-48 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#444444] rounded-2xl bg-[#1C1C1C]">
-        <p className="text-xs text-[#A0A0A0] font-medium">No score history available yet.</p>
-        <p className="text-[11px] text-[#707070] mt-1">Complete your first interview to visualize score trajectories.</p>
+      <div className="h-48 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#E8D7B5] rounded-2xl bg-[#FAF3E3]">
+        <p className="text-xs text-[#57534E] font-medium">No score history available yet.</p>
+        <p className="text-[11px] text-[#A8A29E] mt-1">Complete your first interview to visualize score trajectories.</p>
       </div>
     );
   }
@@ -47,8 +47,8 @@ export const ProgressChart = ({ data = [] }) => {
       >
         <defs>
           <linearGradient id="scoreAreaGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#B8FF00" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#B8FF00" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#B45309" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#B45309" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -62,14 +62,14 @@ export const ProgressChart = ({ data = [] }) => {
                 y1={y}
                 x2={width - padding}
                 y2={y}
-                stroke="#333333"
+                stroke="#E8D7B5"
                 strokeDasharray="4 4"
                 strokeWidth="1"
               />
               <text
                 x={padding - 10}
                 y={y + 3.5}
-                fill="#A0A0A0"
+                fill="#A8A29E"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
                 textAnchor="end"
@@ -80,18 +80,18 @@ export const ProgressChart = ({ data = [] }) => {
           );
         })}
 
-        {/* Area fill in Lime */}
+        {/* Area fill in warm amber gradient */}
         {points.length > 1 && (
           <path d={areaD} fill="url(#scoreAreaGradient)" />
         )}
 
-        {/* Connecting Stroke Line in Lime #B8FF00 */}
+        {/* Connecting Stroke Line in Warm Caramel Amber #B45309 */}
         {points.length > 1 && (
           <path
             d={pathD}
             fill="none"
-            stroke="#B8FF00"
-            strokeWidth="3"
+            stroke="#B45309"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -103,15 +103,15 @@ export const ProgressChart = ({ data = [] }) => {
             <circle
               cx={pt.x}
               cy={pt.y}
-              r="5"
-              fill="#B8FF00"
-              stroke="#222222"
-              strokeWidth="2.5"
+              r="4.5"
+              fill="#B45309"
+              stroke="#FFFFFF"
+              strokeWidth="2"
             />
             <text
               x={pt.x}
-              y={pt.y - 10}
-              fill="#FFFFFF"
+              y={pt.y - 9}
+              fill="#1C1917"
               fontSize="11"
               fontWeight="bold"
               fontFamily="JetBrains Mono, monospace"
@@ -122,8 +122,9 @@ export const ProgressChart = ({ data = [] }) => {
             <text
               x={pt.x}
               y={height - 10}
-              fill="#A0A0A0"
+              fill="#78716C"
               fontSize="10"
+              fontFamily="JetBrains Mono, monospace"
               textAnchor="middle"
             >
               #{idx + 1}

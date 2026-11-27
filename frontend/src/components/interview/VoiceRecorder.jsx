@@ -134,10 +134,10 @@ export const VoiceRecorder = ({ onSendAnswer, isProcessing = false, disabled = f
   };
 
   return (
-    <div className="bg-[#222222] border border-[#333333] rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+    <div className="bg-white border border-[#E8D7B5] rounded-3xl p-6 sm:p-8 shadow-warm-md">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-bold text-[#A0A0A0] uppercase tracking-wider flex items-center gap-2">
-          <Mic className="w-4 h-4 text-[#B8FF00]" />
+        <span className="text-xs font-bold text-[#78716C] uppercase tracking-wider flex items-center gap-2">
+          <Mic className="w-4 h-4 text-[#B45309]" />
           Voice Answer Recording
         </span>
         {isRecording && (
@@ -148,8 +148,8 @@ export const VoiceRecorder = ({ onSendAnswer, isProcessing = false, disabled = f
       </div>
 
       {error && (
-        <div className="mb-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-2.5 text-xs text-rose-300">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div className="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5 text-xs text-rose-700">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
@@ -171,13 +171,13 @@ export const VoiceRecorder = ({ onSendAnswer, isProcessing = false, disabled = f
             <button
               onClick={startRecording}
               disabled={disabled || isProcessing}
-              className="w-20 h-20 rounded-full bg-[#B8FF00] hover:bg-[#A8EB00] text-[#222222] flex items-center justify-center shadow-xl shadow-[#B8FF00]/20 hover:scale-105 active:scale-95 transition-all duration-200 disabled:opacity-50 cursor-pointer mx-auto ring-4 ring-[#B8FF00]/20"
+              className="w-20 h-20 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FFF4DE] flex items-center justify-center shadow-warm-md hover:scale-105 active:scale-95 transition-all duration-200 disabled:opacity-50 cursor-pointer mx-auto ring-4 ring-[#E8D7B5]"
             >
-              <Mic className="w-9 h-9 stroke-[2.5]" />
+              <Mic className="w-8 h-8 text-[#FFF4DE]" />
             </button>
             <div>
-              <p className="text-base font-bold text-white tracking-tight">Click to Start Speaking</p>
-              <p className="text-xs text-[#A0A0A0] mt-1 max-w-sm mx-auto leading-relaxed">
+              <p className="text-base font-bold text-[#1C1917] tracking-tight">Click to Start Speaking</p>
+              <p className="text-xs text-[#78716C] mt-1 max-w-sm mx-auto leading-relaxed">
                 Record your response naturally. Media will be sent to Amazon Transcribe for speech-to-text conversion.
               </p>
             </div>
@@ -187,36 +187,36 @@ export const VoiceRecorder = ({ onSendAnswer, isProcessing = false, disabled = f
         {isRecording && (
           <div className="text-center space-y-5">
             <div className="relative inline-block">
-              <span className="absolute -inset-3 rounded-full bg-rose-500/20 animate-ping" />
+              <span className="absolute -inset-3 rounded-full bg-rose-200 animate-ping" />
               <button
                 onClick={stopRecording}
-                className="relative w-20 h-20 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-xl shadow-rose-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer mx-auto ring-4 ring-rose-500/30"
+                className="relative w-20 h-20 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer mx-auto ring-4 ring-rose-200"
               >
-                <Square className="w-8 h-8 fill-current" />
+                <Square className="w-7 h-7 fill-current" />
               </button>
             </div>
             <div>
-              <p className="text-3xl font-mono font-bold text-white tracking-widest">
+              <p className="text-3xl font-mono font-bold text-[#1C1917] tracking-widest">
                 {formatTime(recordingDuration)}
               </p>
-              <p className="text-xs text-[#A0A0A0] mt-1">Click the red square when you finish speaking</p>
+              <p className="text-xs text-[#78716C] mt-1">Click the red square when you finish speaking</p>
             </div>
           </div>
         )}
 
         {!isRecording && audioUrl && (
           <div className="w-full max-w-md space-y-4">
-            <div className="flex items-center justify-between bg-[#181818] border border-[#333333] rounded-2xl p-4">
+            <div className="flex items-center justify-between bg-[#FAF3E3] border border-[#E8D7B5] rounded-2xl p-4 shadow-warm-xs">
               <div className="flex items-center space-x-3">
                 <button
                   onClick={handlePlayToggle}
-                  className="w-10 h-10 rounded-full bg-[#B8FF00] hover:bg-[#A8EB00] text-[#222222] flex items-center justify-center transition-all cursor-pointer shadow-md shadow-[#B8FF00]/15"
+                  className="w-10 h-10 rounded-full bg-[#1C1917] hover:bg-[#292524] text-[#FFF4DE] flex items-center justify-center transition-all cursor-pointer shadow-warm-xs"
                 >
-                  {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5 fill-current" />}
+                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
                 </button>
                 <div>
-                  <p className="text-xs font-bold text-white">Answer Recorded</p>
-                  <p className="text-[11px] text-[#A0A0A0] font-mono">
+                  <p className="text-xs font-bold text-[#1C1917]">Answer Recorded</p>
+                  <p className="text-[11px] text-[#78716C] font-mono">
                     Duration: {formatTime(recordingDuration)}
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export const VoiceRecorder = ({ onSendAnswer, isProcessing = false, disabled = f
               <button
                 onClick={resetRecording}
                 disabled={isProcessing}
-                className="text-xs text-[#A0A0A0] hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+                className="text-xs text-[#57534E] hover:text-[#1C1917] flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#F5E8CB] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Record Again

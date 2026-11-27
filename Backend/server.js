@@ -41,13 +41,20 @@ app.use(cors({
       return callback(null, true);
     }
 
-    // 2. Allow any localhost / 127.0.0.1 port for local development
-    const isDev = (process.env.NODE_ENV || 'development') !== 'production';
-    if (isDev && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    // 2. Allow any localhost / 127.0.0.1 port for development and local testing
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
       return callback(null, true);
     }
 
-    // 3. Allow explicit production origins
+    // 3. Allow deployed Amplify and Vercel domains for this project
+    if (
+      /^https:\/\/.*\.amplifyapp\.com$/.test(origin) ||
+      /^https:\/\/.*\.vercel\.app$/.test(origin)
+    ) {
+      return callback(null, true);
+    }
+
+    // 4. Allow explicit configured origins
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
@@ -66,8 +73,29 @@ app.get(['/api/health', '/health', '/'], (req, res) => {
   res.status(200).json({
     status: 'ok',
     app: 'InterviewCoach AI API',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
+});
+
+// Database connection middleware for resilient serverless & container environments
+app.use(async (req, res, next) => {
+  if (req.path === '/health' || req.path === '/api/health' || req.path === '/') {
+    return next();
+  }
+
+  if (mongoose.connection.readyState !== 1) {
+    try {
+      await connectDB();
+    } catch (dbErr) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database service is temporarily unavailable. Please try again in a few moments.',
+        error: process.env.NODE_ENV === 'development' ? dbErr.message : undefined,
+      });
+    }
+  }
+  next();
 });
 
 // Mount Routes
